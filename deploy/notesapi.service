@@ -1,0 +1,47 @@
+[Unit]
+Description=Notes API (FastAPI under uvicorn, behind nginx)
+After=network.target
+
+[Service]
+Type=simple
+User=notesapi
+Group=notesapi
+WorkingDirectory=/opt/notesapi
+Environment=NOTESAPI_TOKENS_FILE=/etc/notesapi/tokens.json
+Environment=NOTESAPI_DB=/var/lib/notesapi/notes.db
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Listen on loopback only: the app is reachable solely through nginx.
+ExecStart=/opt/notesapi/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=2
+
+# /var/lib/notesapi is created by systemd, owned by the service user, writable.
+StateDirectory=notesapi
+StateDirectoryMode=0750
+UMask=0077
+
+# Hardening
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
