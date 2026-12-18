@@ -1,0 +1,7 @@
+{
+  "tokens": [
+    {"name": "alice", "role": "admin",  "sha256": "<sha256 hex of the token>"},
+    {"name": "bob",   "role": "editor", "sha256": "<sha256 hex of the token>"},
+    {"name": "carol", "role": "viewer", "sha256": "<sha256 hex of the token>"}
+  ]
+}
