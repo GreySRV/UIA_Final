@@ -91,6 +91,13 @@ curl -m 3 http://$IP:8000/health                            # timeout: port 8000
 for i in $(seq 1 60); do curl -s -o /dev/null -w '%{http_code}\n' --cacert $CA https://$IP/health; done | sort | uniq -c   # 200 and 429
 ```
 
+All of the checks above (plus the role matrix, rate limit and log inspection) are
+automated in one script that prints `PASS`/`FAIL` for each item:
+
+```bash
+bash tools/demo.sh          # PAUSE=1 bash tools/demo.sh  when recording a video
+```
+
 Useful server-side checks:
 
 ```bash
